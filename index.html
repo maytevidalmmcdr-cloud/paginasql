@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prácticas SQL</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  </head>
+  <body>
+    <aside class="sidebar">
+      <h1>Prácticas SQL</h1>no 
+      <p>Menú de temas básico para empezar a trabajar con ejercicios y ejemplos SQL.</p>
+      <ul class="menu-list">
+
+        <li><button class="menu-item" onclick="showImage('Introducción a base de datos')"><img class="menu-icon" src="img/CONCEPTOS BASICOS.png" alt="Conceptos básicos">Introducción a base de datos</button></li>
+        <li><button class="menu-item" onclick="showImage('Diseño de base de datos')"><img class="menu-icon" src="img/diseñobd.png" alt="Diseño de base de datos">Diseño de base de datos</button></li>
+        <li><button class="menu-item" onclick="showImage('Crear BD y tablas/ Restricciones')"><img class="menu-icon" src="img/restricciones.png" alt="Restricciones">Crear BD y tablas/ Restricciones</button></li>
+        
+        <li><button class="menu-item" onclick="showImage('Modificar y eliminar')"><img class="menu-icon" src="img/modificarEliminar.png" alt="Modificar y eliminar">Modificar y eliminar</button></li>
+        <li><button class="menu-item" onclick="showImage('Insertar registros - consulta 1')"><img class="menu-icon" src="img/inser1.png" alt="Insertar registros 1">Insertar registros - consulta 1</button></li>
+        <li><button class="menu-item" onclick="showImage('Insertar registros - consulta 2')"><img class="menu-icon" src="img/inser2.png" alt="Insertar registros 2">Insertar registros - consulta 2</button></li>
+        <li><button class="menu-item" onclick="showImage('Insertar registros - consulta 3')"><img class="menu-icon" src="img/inser3.png" alt="Insertar registros 3">Insertar registros - consulta 3</button></li>
+        <li><button class="menu-item" onclick="showImage('Insertar registros con CSV')"><img class="menu-icon" src="img/csv.png" alt="Insertar registros CSV">Insertar registros con CSV</button></li>
+        <li><button class="menu-item" onclick="showImage('Foreign key - NORMALIZACION')"><img class="menu-icon" src="img/foreign.png" alt="Foreign Key">Foreign key - NORMALIZACION</button></li>
+    
+        
+        <li><button class="menu-item" onclick="showImage('Eliminar registros')"><img class="menu-icon" src="img/Eliminar registros.png" alt="Eliminar registros">Eliminar registros</button></li>
+        <li><button class="menu-item" onclick="showImage('Actualizar registros')"><img class="menu-icon" src="img/actualizar.png" alt="Actualizar registros">Actualizar registros</button></li>
+        <li><button class="menu-item" onclick="showImage('SELECT FROM')"><img class="menu-icon" src="img/select from.png" alt="SELECT FROM">SELECT FROM</button></li>
+        <li><button class="menu-item" onclick="showOperadores()"><img class="menu-icon" src="img/operadores1.png" alt="Operadores SQL">Operadores SQL</button></li>
+        <li><button class="menu-item" onclick="showOrderBy()"><img class="menu-icon" src="img/orderby1.png" alt="ORDER BY">ORDER BY / LIMIT / OFFSET</button></li>
+        <li><button class="menu-item" onclick="showFuntex()"><img class="menu-icon" src="img/funtex1.png" alt="Funciones de texto">Funciones de texto</button></li>
+        <li><button class="menu-item" onclick="showImage('Funciones numéricas')"><img class="menu-icon" src="img/funcionesnum.png" alt="Funciones numéricas">
+    Funciones numéricas
+  </button>
+</li>
+      <li>
+  <button class="menu-item" onclick="showFechas()">
+    <img class="menu-icon" src="img/fecha1.png" alt="Manejo de fechas y horas">
+    Manejo de fechas y horas
+  </button>
+</li>
+    </aside>
+
+    <main class="main">
+      <section class="main-header">
+        <h2>Bienvenido a tus prácticas SQL</h2>
+        <p>Selecciona un tema en el menú izquierdo para ver la introducción inicial y ejemplos que te ayudarán a desarrollar tus ejercicios.</p>
+      </section>
+
+      <section class="card">
+        <p>Aquí tendrás la estructura inicial para cada tema. Las alertas SweetAlert mostrarán cada sección con código y notas breve.</p>
+        <p class="note">Esta plantilla está lista para ampliar con más contenido y ejercicios en cada tema.</p>
+      </section>
+
+
+<div class="mensaje-motivador">
+  💻 ¡PRACTICA, APRENDE Y CONVIERTETE EN UN EXPERTO EN SQL!.💻
+</div>
+
+    </main>
+    <script>
+      const topics = {
+        'Conceptos básicos': {
+          title: 'Conceptos básicos',
+          html: '<strong>Descripción</strong><br>Aprende qué es SQL, tablas, filas, columnas y tipos de datos.<br>Ejemplo:<br><code>CREATE TABLE alumnos (id INT PRIMARY KEY, nombre VARCHAR(100));</code>'
+        },
+        'Introducción a base de datos': {
+          title: 'Introducción a base de datos',
+          html: '<strong>Descripción</strong><br>Conceptos de bases de datos relacionales, SGBD y esquemas.<br>Ejemplo:<br><code>CREATE DATABASE escuela;</code>'
+        },
+        'Diseño de base de datos': {
+          title: 'Diseño de base de datos',
+          html: '<strong>Descripción</strong><br>Diseña tablas, relaciones, atributos y normalización antes de crear la base.'
+        },
+        'Modelo entidad-relación': {
+          title: 'Modelo entidad-relación',
+          html: '<strong>Descripción</strong><br>Crea diagramas ER para entidades, atributos y relaciones 1:N, N:M.'
+        },
+        'Restricciones': {
+          title: 'Restricciones',
+          html: '<strong>Descripción</strong><br>Usa PRIMARY KEY, UNIQUE, CHECK, DEFAULT y NOT NULL para asegurar datos.'
+        },
+        'Modificar y eliminar': {
+          title: 'Modificar y eliminar',
+          html: '<strong>Descripción</strong><br>Explica UPDATE y DELETE para cambiar o borrar información existente.'
+        },
+        'Insertar registros - consulta 1': {
+          title: 'Insertar registros - consulta 1',
+          html: '<strong>Descripción</strong><br>INSERT con valores simples:<br><code>INSERT INTO alumnos (id, nombre) VALUES (1, \'Ana\');</code>'
+        },
+        'Insertar registros - consulta 2': {
+          title: 'Insertar registros - consulta 2',
+          html: '<strong>Descripción</strong><br>INSERT con varias filas:<br><code>INSERT INTO alumnos (id, nombre) VALUES (2, \'Luis\'), (3, \'Carla\');</code>'
+        },
+        'Insertar registros - consulta 3': {
+          title: 'Insertar registros - consulta 3',
+          html: '<strong>Descripción</strong><br>INSERT mediante SELECT:<br><code>INSERT INTO copia_alumnos SELECT * FROM alumnos;</code>'
+        },
+        'Insertar registros con CSV': {
+          title: 'Insertar registros con CSV',
+          html: '<strong>Descripción</strong><br>Prepara un archivo CSV en Bloc de notas y luego importa con LOAD DATA o herramienta del SGBD.'
+        },
+        'Foreign key - CASCADE': {
+          title: 'Foreign key - CASCADE',
+          html: '<strong>Descripción</strong><br>Usa ON DELETE CASCADE para borrar hijos cuando el padre se elimina.'
+        },
+        'Foreign key - NOT NULL': {
+          title: 'Foreign key - NOT NULL',
+          html: '<strong>Descripción</strong><br>Define la clave foránea como NOT NULL para obligar el valor en cada registro.'
+        },
+        'Foreign key - RESTRICT / NO ACTION': {
+          title: 'Foreign key - RESTRICT / NO ACTION',
+          html: '<strong>Descripción</strong><br>RESTRICT/NO ACTION evitan eliminar el padre si hay registros relacionados.'
+        },
+        'Eliminar registros': {
+          title: 'Eliminar registros',
+          html: '<strong>Descripción</strong><br>DELETE borra filas específicas con condiciones WHERE.'
+        },
+        'Actualizar registros': {
+          title: 'Actualizar registros',
+          html: '<strong>Descripción</strong><br>UPDATE modifica datos de filas existentes con condiciones.'
+        },
+        'SELECT FROM': {
+          title: 'SELECT FROM',
+          html: '<strong>Descripción</strong><br>SELECT recupera datos de tablas usando FROM y condiciones opcionales.'
+        },
+        'Operadores SQL': {
+          title: 'Operadores SQL',
+          html: '<strong>Descripción</strong><br>Operadores como =, <>, >, <, AND, OR y LIKE para filtrar resultados.'
+        },
+        'ORDER BY / LIMIT / OFFSET': {
+          title: 'ORDER BY / LIMIT / OFFSET',
+          html: '<strong>Descripción</strong><br>Ordena y limita resultados con <code>ORDER BY</code>, <code>LIMIT</code> y <code>OFFSET</code>.'
+        },
+        'Funciones de texto': {
+          title: 'Funciones de texto',
+          html: '<strong>Descripción</strong><br>Usa UPPER, LOWER, CONCAT, SUBSTR y otras funciones para manipular texto.'
+        },
+        'Funciones numéricas y fechas': {
+          title: 'Funciones numéricas y fechas',
+          html: '<strong>Descripción</strong><br>Usa ROUND, SUM, AVG, DATE_ADD, NOW y otras funciones para números y fechas.'
+        },
+        'Manejo de fechas y horas': {
+          title: 'Manejo de fechas y horas',
+          html: '<strong>Descripción</strong><br>Aprende a trabajar con funciones de fecha y hora en SQL como NOW(), DATE(), YEAR(), MONTH(), DAY() y DATEDIFF().'
+        }
+      };
+
+      function showTopic(key) {
+        // Mostrar la imagen principal para algunos temas
+        if (key === 'Conceptos básicos' || key === 'Introducción a base de datos' || key === 'Diseño de base de datos') {
+          showImage(key);
+          return;
+        }
+
+        const topic = topics[key];
+        if (!topic) return;
+
+        Swal.fire({
+          title: topic.title,
+          html: topic.html,
+          icon: 'info',
+          confirmButtonText: 'Cerrar',
+          width: '620px'
+        });
+      }
+
+      function showImage(key) {
+        const images = {
+          'Introducción a base de datos': {
+            title: 'Introducción a base de datos',
+            text: 'Aquí tienes la imagen introductoria a bases de datos.',
+            src: 'img/CONCEPTOS BASICOS.png',
+            alt: 'Conceptos básicos'
+          },
+          'Diseño de base de datos': {
+            title: 'Diseño de base de datos',
+            text: 'Aquí tienes el diagrama de diseño de base de datos.',
+            src: 'img/diseñobd.png',
+            alt: 'Diseño de base de datos'
+          },
+          'Crear BD y tablas/ Restricciones': {
+            title: 'Crear BD y tablas/ Restricciones',
+            text: 'Imagen de restricciones.',
+            src: 'img/restricciones.png',
+            alt: 'Restricciones'
+          },
+          'Modificar y eliminar': {
+            title: 'Modificar y eliminar',
+            text: 'Aquí tienes la imagen de modificar y eliminar registros.',
+            src: 'img/modificarEliminar.png',
+            alt: 'Modificar y eliminar'
+          },
+          'Insertar registros - consulta 1': {
+            title: 'Insertar registros - consulta 1',
+            text: 'Aquí tienes la imagen de insertar registros - consulta 1.',
+            src: 'img/inser1.png',
+            alt: 'Insertar registros 1'
+          },
+          'Insertar registros - consulta 2': {
+            title: 'Insertar registros - consulta 2',
+            text: 'Aquí tienes la imagen de insertar registros - consulta 2.',
+            src: 'img/inser2.png',
+            alt: 'Insertar registros 2'
+          },
+          'Insertar registros - consulta 3': {
+            title: 'Insertar registros - consulta 3',
+            text: 'Aquí tienes la imagen de insertar registros - consulta 3.',
+            src: 'img/inser3.png',
+            alt: 'Insertar registros 3'
+          },
+          'Insertar registros con CSV': {
+            title: 'Insertar registros con CSV',
+            text: 'Aquí tienes la imagen de insertar registros con CSV.',
+            src: 'img/csv.png',
+            alt: 'Insertar registros CSV'
+          },
+          'Foreign key - NORMALIZACION': {
+            title: 'Foreign key - NORMALIZACION',
+            text: 'Aquí tienes la imagen de Foreign Key y normalización.',
+            src: 'img/foreign.png',
+            alt: 'Foreign Key'
+          },
+          'Eliminar registros': {
+            title: 'Eliminar registros',
+            text: 'Aquí tienes la imagen de eliminar registros.',
+            src: 'img/Eliminar registros.png',
+            alt: 'Eliminar registros'
+          },
+          'Actualizar registros': {
+            title: 'Actualizar registros',
+            text: 'Aquí tienes la imagen de actualizar registros.',
+            src: 'img/actualizar.png',
+            alt: 'Actualizar registros'
+          },
+          'SELECT FROM': {
+            title: 'SELECT FROM',
+            text: 'Aquí tienes la imagen de SELECT FROM.',
+            src: 'img/select from.png',
+            alt: 'SELECT FROM'
+          },
+          'Funciones numéricas': {
+  title: 'Funciones numéricas',
+  text: 'Aquí tienes la imagen de funciones numéricas.',
+  src: 'img/funcionesnum.png',
+  alt: 'Funciones numéricas'
+},
+'Manejo de fechas y horas': {
+  title: 'Manejo de fechas y horas',
+  text: 'Aquí tienes la imagen de manejo de fechas y horas.',
+  src: 'img/fecha1.png',
+  alt: 'Manejo de fechas y horas'
+},
+        };
+
+        const image = images[key];
+        if (!image) return;
+
+        Swal.fire({
+          title: image.title,
+          text: image.text,
+          imageUrl: image.src,
+          imageAlt: image.alt,
+          confirmButtonText: 'Cerrar',
+          width: '640px'
+        });
+      }
+
+      function showFuntex() {
+        let currentIndex = 0;
+        const images = [
+          { src: 'img/funtex1.png', alt: 'Funciones de texto 1' },
+          { src: 'img/funtex2.png', alt: 'Funciones de texto 2' },
+          { src: 'img/funtex3.png', alt: 'Funciones de texto 3' },
+          { src: 'img/funtex4.png', alt: 'Funciones de texto 4' },
+          { src: 'img/funtex5.png', alt: 'Funciones de texto 5' },
+          { src: 'img/funtex6.png', alt: 'Funciones de texto 6' },
+          { src: 'img/funtex7.png', alt: 'Funciones de texto 7' }
+        ];
+
+        const showImage = (index) => {
+          Swal.fire({
+            title: 'Funciones de texto',
+            html: '<div style="text-align: center;"><p>Imagen ' + (index + 1) + ' de ' + images.length + '</p></div>',
+            imageUrl: images[index].src,
+            imageAlt: images[index].alt,
+            showCancelButton: true,
+            confirmButtonText: index < images.length - 1 ? '→ Siguiente' : 'Cerrar',
+            cancelButtonText: index > 0 ? '← Anterior' : 'Cerrar',
+            width: '640px',
+            didOpen: () => {
+              const confirmBtn = document.querySelector('.swal2-confirm');
+              const cancelBtn = document.querySelector('.swal2-cancel');
+              if (confirmBtn) {
+                confirmBtn.onclick = () => {
+                  if (index < images.length - 1) {
+                    Swal.close();
+                    showImage(index + 1);
+                  } else {
+                    Swal.close();
+                  }
+                };
+              }
+              if (cancelBtn) {
+                cancelBtn.onclick = () => {
+                  if (index > 0) {
+                    Swal.close();
+                    showImage(index - 1);
+                  } else {
+                    Swal.close();
+                  }
+                };
+              }
+            }
+          });
+        };
+        showImage(0);
+      }
+
+      function showOrderBy() {
+        let currentIndex = 0;
+        const images = [
+          { src: 'img/orderby1.png', alt: 'ORDER BY / LIMIT / OFFSET 1' },
+          { src: 'img/orderby2.png', alt: 'ORDER BY / LIMIT / OFFSET 2' },
+          { src: 'img/orderby3.png', alt: 'ORDER BY / LIMIT / OFFSET 3' }
+        ];
+
+        const showImage = (index) => {
+          Swal.fire({
+            title: 'ORDER BY / LIMIT / OFFSET',
+            html: '<div style="text-align: center;"><p>Imagen ' + (index + 1) + ' de ' + images.length + '</p></div>',
+            imageUrl: images[index].src,
+            imageAlt: images[index].alt,
+            showCancelButton: true,
+            confirmButtonText: index < images.length - 1 ? '→ Siguiente' : 'Cerrar',
+            cancelButtonText: index > 0 ? '← Anterior' : 'Cerrar',
+            width: '640px',
+            didOpen: () => {
+              const confirmBtn = document.querySelector('.swal2-confirm');
+              const cancelBtn = document.querySelector('.swal2-cancel');
+              if (confirmBtn) {
+                confirmBtn.onclick = () => {
+                  if (index < images.length - 1) {
+                    Swal.close();
+                    showImage(index + 1);
+                  } else {
+                    Swal.close();
+                  }
+                };
+              }
+              if (cancelBtn) {
+                cancelBtn.onclick = () => {
+                  if (index > 0) {
+                    Swal.close();
+                    showImage(index - 1);
+                  } else {
+                    Swal.close();
+                  }
+                };
+              }
+            }
+          });
+        };
+        showImage(0);
+      }
+
+      function showOperadores() {
+        let currentIndex = 0;
+        const images = [
+          { src: 'img/operadores1.png', alt: 'Operadores SQL 1' },
+          { src: 'img/operadores2.png', alt: 'Operadores SQL 2' }
+        ];
+
+        const showImage = (index) => {
+          Swal.fire({
+            title: 'Operadores SQL',
+            html: '<div style="text-align: center;"><p>Imagen ' + (index + 1) + ' de ' + images.length + '</p></div>',
+            imageUrl: images[index].src,
+            imageAlt: images[index].alt,
+            showCancelButton: true,
+            confirmButtonText: index < images.length - 1 ? '→ Siguiente' : 'Cerrar',
+            cancelButtonText: index > 0 ? '← Anterior' : 'Cerrar',
+            width: '640px',
+            didOpen: () => {
+              const confirmBtn = document.querySelector('.swal2-confirm');
+              const cancelBtn = document.querySelector('.swal2-cancel');
+              if (confirmBtn) {
+                confirmBtn.onclick = () => {
+                  if (index < images.length - 1) {
+                    Swal.close();
+                    showImage(index + 1);
+                  } else {
+                    Swal.close();
+                  }
+                };
+              }
+              if (cancelBtn) {
+                cancelBtn.onclick = () => {
+                  if (index > 0) {
+                    Swal.close();
+                    showImage(index - 1);
+                  } else {
+                    Swal.close();
+                  }
+                };
+              }
+            }
+          });
+        };
+        showImage(0);
+      }
+
+      function openFile(filePath) {
+        const absoluteUrl = window.location.origin + window.location.pathname.substring(0, window.location.pathname.lastIndexOf('/')) + '/' + filePath;
+        const viewerUrl = 'https://view.officeapps.live.com/op/embed.aspx?src=' + encodeURIComponent(absoluteUrl);
+        window.open(viewerUrl, '_blank');
+      }
+      function showFechas() {
+  const images = [
+    { src: 'img/fecha1.png', alt: 'Fechas y horas 1' },
+    { src: 'img/fecha2.png', alt: 'Fechas y horas 2' },
+    { src: 'img/fecha3.png', alt: 'Fechas y horas 3' }
+  ];
+
+  const showImage = (index) => {
+    Swal.fire({
+      title: 'Manejo de fechas y horas',
+      html: '<div style="text-align:center;"><p>Imagen ' + (index + 1) + ' de ' + images.length + '</p></div>',
+      imageUrl: images[index].src,
+      imageAlt: images[index].alt,
+      showCancelButton: true,
+      confirmButtonText: index < images.length - 1 ? '→ Siguiente' : 'Cerrar',
+      cancelButtonText: index > 0 ? '← Anterior' : 'Cerrar',
+      width: '640px',
+      didOpen: () => {
+        const confirmBtn = document.querySelector('.swal2-confirm');
+        const cancelBtn = document.querySelector('.swal2-cancel');
+
+        if (confirmBtn) {
+          confirmBtn.onclick = () => {
+            if (index < images.length - 1) {
+              Swal.close();
+              showImage(index + 1);
+            } else {
+              Swal.close();
+            }
+          };
+        }
+
+        if (cancelBtn) {
+          cancelBtn.onclick = () => {
+            if (index > 0) {
+              Swal.close();
+              showImage(index - 1);
+            } else {
+              Swal.close();
+            }
+          };
+        }
+      }
+    });
+  };
+
+  showImage(0);
+}
+window.onload = function () {
+  Swal.fire({
+    title: '🌟 ¡Bienvenid@s! 🌟',
+    html: `
+      <div style="font-size:18px;">
+        Bienvenid@s a las prácticas de SQL<br><br>
+        🚀 Aprende y practica consultas SQL<br>
+        💾 Bases de datos<br>
+        📊 Funciones y operadores<br>
+        📅 Fechas y horas
+      </div>
+    `,
+    background: '#0f172a',
+    color: '#ffffff',
+    confirmButtonText: 'Comenzar',
+    width: '700px'
+  });
+};
+    </script>
